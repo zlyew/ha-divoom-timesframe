@@ -30,7 +30,6 @@ def device_info(entry: ConfigEntry) -> dict:
         "manufacturer": "Divoom",
         "model": "TimesFrame",
         "configuration_url": f"http://{entry.data[CONF_HOST]}:{entry.data.get(CONF_PORT, DEFAULT_PORT)}",
-        "suggested_area": "Living Room",
     }
 
 SERVICE_SEND_DANMAKU = "send_danmaku"
