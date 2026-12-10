@@ -45,4 +45,4 @@ This product is currently in the pre-release stage. Please feel free to join the
 2. Add this repository URL as a Custom Repository and select Divoom TimesFrame
 3. Click Download
 4. Go to Settings > Devices & Services and add the Divoom TimesFrame integration
-5. Enter the IP address, Port, and DeviceID (you can find it here: https://app.divoom-gz.com/Device/ReturnSameLANDevice)  
+5. The setup form first asks the Divoom cloud for frames visible on your network (same discovery the official Divoom tools use) — pick yours from the dropdown. If discovery finds nothing, enter the IP address, Port, and DeviceID manually (Device ID: https://app.divoom-gz.com/Device/ReturnSameLANDevice)  

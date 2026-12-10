@@ -3,6 +3,13 @@
     "step": {
       "user": {
         "title": "Divoom TimesFrame Setup",
+        "description": "Select your frame from the devices found on this network, or enter the details manually.",
+        "data": {
+          "device": "Device"
+        }
+      },
+      "manual": {
+        "title": "Divoom TimesFrame Setup",
         "description": "Enter your frame details. Device ID can be found here: https://app.divoom-gz.com/Device/ReturnSameLANDevice",
         "data": {
           "host": "Device IP address",
@@ -14,6 +21,10 @@
     "error": {
       "cannot_connect": "Failed to connect to the frame. Check the IP.",
       "unknown": "Unexpected error"
+    },
+    "abort": {
+      "unknown": "Unexpected error",
+      "already_configured": "This frame is already configured."
     }
   },
   "services": {
