@@ -15,6 +15,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.components.select import SelectEntity
 
 from .const import DOMAIN
+from . import device_info
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -72,6 +73,7 @@ class DivoomClockSelect(CoordinatorEntity, SelectEntity):
         super().__init__(coordinator)
         self._frame = frame
         self._clocks = clocks
+        self._attr_device_info = device_info(coordinator.config_entry)
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_clock_select"
         self._attr_options = list(clocks.keys())
         self._attr_current_option = self._attr_options[0] if self._attr_options else None

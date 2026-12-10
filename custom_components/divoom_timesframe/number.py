@@ -12,6 +12,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
+from . import device_info
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -33,6 +34,7 @@ class DivoomBrightness(CoordinatorEntity, NumberEntity):
     def __init__(self, coordinator, frame) -> None:
         super().__init__(coordinator)
         self._frame = frame
+        self._attr_device_info = device_info(coordinator.config_entry)
         self._attr_unique_id = f"{coordinator.config_entry.entry_id}_brightness"
 
     @property

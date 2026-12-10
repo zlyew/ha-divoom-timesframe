@@ -21,6 +21,18 @@ _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS = ["switch", "number", "select", "button"]
 
+
+def device_info(entry: ConfigEntry) -> dict:
+    """Device registry info so entities group under one TimesFrame device."""
+    return {
+        "identifiers": {(DOMAIN, entry.entry_id)},
+        "name": entry.title,
+        "manufacturer": "Divoom",
+        "model": "TimesFrame",
+        "configuration_url": f"http://{entry.data[CONF_HOST]}:{entry.data.get(CONF_PORT, DEFAULT_PORT)}",
+        "suggested_area": "Living Room",
+    }
+
 SERVICE_SEND_DANMAKU = "send_danmaku"
 
 
